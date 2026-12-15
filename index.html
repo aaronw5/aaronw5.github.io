@@ -102,11 +102,11 @@
     <div><span class="org">Amazon Web Services, Fundamental AI Research</span> · New York, NY<br><span class="role">Applied Scientist Intern</span></div>
     <div class="when">May 2026 – Present</div>
     <ul>
-      <li>Research whether LLM agents can follow a wall-clock time budget on long-horizon tasks and use that time effectively, including time in tool calls and code execution that the model cannot measure from its own output.</li>
-      <li>Built time-budgeted evaluations in Factorio and MLE-bench, and found that agents told only the deadline use about a quarter of their time while a live clock raises task output 77% with no missed deadlines.</li>
-      <li>Trained agents with reinforcement learning (GRPO) and a deadline reward to follow the budget and choose a different strategy for short and long budgets; introduced trajectory grafting, which splices together agent runs from different budgets.</li>
-      <li>Developed <b>Token-Injected Clocks</b>, which encodes how much of a time or cost budget a reasoning model has used and adds it to the input embedding of every token, the way position encodings give token order. The model reads its budget usage without spending tokens or interrupting its reasoning, and ends within the deadline more often than when the budget is given as text (paper in preparation).</li>
-      <li>Scaled RL training across 15 AWS p4 nodes (A100 GPUs) and 4 p5 nodes (H100 GPUs) with hundreds of parallel environments, including a 27B-parameter model trained across AWS regions.</li>
+      <li>Research how to make LLM agents finish tasks within a time or cost limit.</li>
+      <li>Built tests in Factorio and Kaggle-style machine learning competitions (MLE-bench). Agents given only a deadline stop early and use about a quarter of their time; a live clock increased their output by 77%.</li>
+      <li>Trained agents with reinforcement learning (GRPO) to meet deadlines and plan differently for short and long time limits.</li>
+      <li>Built <b>Token-Injected Clocks</b>, a new model input that tells an LLM how much time or money it has used at every step, without using extra tokens. Models trained with it met deadlines more often than models given the limit as text (paper in preparation).</li>
+      <li>Ran training on 15 AWS p4 nodes (A100 GPUs) and 4 p5 nodes (H100 GPUs), including a 27B-parameter model.</li>
     </ul>
   </div>
   <div class="item">
