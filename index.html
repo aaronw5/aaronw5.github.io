@@ -104,7 +104,9 @@
     <ul>
       <li>Research whether LLM agents can follow a wall-clock time budget on long-horizon tasks and use that time effectively, including time in tool calls and code execution that the model cannot measure from its own output.</li>
       <li>Built time-budgeted evaluations in Factorio and MLE-bench, and found that agents told only the deadline use about a quarter of their time while a live clock raises task output 77% with no missed deadlines.</li>
-      <li>Trained agents with reinforcement learning (GRPO) and a deadline reward to follow the budget and choose a different strategy for short and long budgets; introduced trajectory grafting; added wall-clock time to the model's rotary position embedding (on-time completion 6% → 50%).</li>
+      <li>Trained agents with reinforcement learning (GRPO) and a deadline reward to follow the budget and choose a different strategy for short and long budgets; introduced trajectory grafting, which splices together agent runs from different budgets.</li>
+      <li>Developed <b>Token-Injected Clocks</b>, which gives a reasoning model its elapsed time or cost at every token through a small learned network added to the input embeddings, without spending tokens on the clock. Trained it with RL on Qwen models (1.7B to 9B) under hidden per-token rates and sudden jumps from tool calls. Paper in preparation.</li>
+      <li>Under a hard deadline, 87% of responses ended within budget, against at most 78% with the budget stated in the prompt or written into the response as countdown text, at similar accuracy. After the clock jumped ahead by half the budget mid-response, 6% ran late, against 43% with countdown text.</li>
       <li>Scaled training to multi-node GPU clusters with hundreds of parallel environments, including a 27B-parameter model trained across AWS regions.</li>
     </ul>
   </div>
